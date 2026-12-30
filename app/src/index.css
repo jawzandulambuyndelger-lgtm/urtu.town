@@ -1,0 +1,1305 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --gold: #d4af37;
+    --gold-light: #e5c583;
+    --paper: #121622;
+    --card-bg: #161c2b;
+    --edge: rgba(212, 175, 55, 0.25);
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: #0c0e13;
+    color: #edebe8;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .section-enter {
+    animation: section-reveal 760ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .section-enter:focus-within {
+    animation: none;
+  }
+}
+
+@keyframes section-reveal {
+  from {
+    opacity: 0.15;
+    translate: 0 28px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f1115;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2e39;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c5a880;
+}
+
+/* Glassmorphism & Luxury gradients */
+.glass-panel {
+  background: rgba(18, 22, 32, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(197, 168, 128, 0.2);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #fcebc7 0%, #d4af37 50%, #b8924b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* =========================================================================
+   KHOTOL KHOTKHON EXACT ARCHITECTURAL STYLES FOR #tour & #homes
+   ========================================================================= */
+
+/* Explore container */
+.explore {
+  width: min(94%, 1440px);
+  margin: auto;
+  padding: 60px 0 80px;
+}
+
+.explore small {
+  display: block;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #c5a880;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.explore h2 {
+  font-size: clamp(28px, 3.8vw, 44px);
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 16px;
+  letter-spacing: -0.02em;
+}
+
+/* Journey row */
+.journey {
+  color: #8a96ab;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 24px;
+  font-size: 13px;
+  display: flex;
+}
+
+.journey span.active {
+  color: #e5c583;
+  font-weight: 600;
+}
+
+.journey svg {
+  width: 14px;
+  height: 14px;
+  color: #d4af37;
+}
+
+/* Complex box */
+.complex {
+  background: #141926;
+  border: 1px solid #232b3c;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+/* Bar */
+.complex .bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 18px;
+  background: #101420;
+  border-bottom: 1px solid #22293b;
+}
+
+.complex .bar .bar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.complex .bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.05);
+  color: #c9d2e0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.complex .bar button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.complex .bar button[aria-pressed="true"] {
+  background: linear-gradient(135deg, #d4af37 0%, #b89658 100%);
+  color: #0c0e12;
+  border-color: #d4af37;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.25);
+}
+
+.complex .bar .view-homes-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fcebc7;
+  background: rgba(212, 175, 55, 0.15);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  transition: all 0.2s ease;
+}
+
+.complex .bar .view-homes-link:hover {
+  background: rgba(212, 175, 55, 0.25);
+  border-color: #d4af37;
+}
+
+/* Complex body grid */
+.complex-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(280px, 24vw, 340px);
+}
+
+@media (max-width: 900px) {
+  .complex-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Stage */
+.stage {
+  position: relative;
+  background: #0d1017;
+  height: clamp(520px, 52vw, 680px);
+  min-width: 0;
+  overflow: hidden;
+  user-select: none;
+}
+
+.stage canvas {
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+/* Views floating bar */
+.stage .views {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(12, 16, 24, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 6px 8px;
+  border-radius: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  z-index: 10;
+  max-width: 95%;
+  overflow-x: auto;
+}
+
+.stage .views button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.stage .views button:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.stage .views button[aria-pressed="true"] {
+  background: #e4c27e;
+  color: #121926;
+  font-weight: 700;
+}
+
+/* Destinations sidebar */
+.destinations {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 20px;
+  background: #141926;
+  border-left: 1px solid #232b3c;
+}
+
+.destinations h3 {
+  color: #c5a880;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.destinations .places {
+  display: grid;
+  gap: 9px;
+}
+
+.destinations .places button {
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 12px;
+  background: #192132;
+  border: 1px solid #283348;
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.destinations .places button:hover {
+  background: #212c42;
+  border-color: #3b4b6b;
+  color: #ffffff;
+}
+
+.destinations .places button[aria-pressed="true"] {
+  background: #1c273c;
+  border-color: #d4af37;
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.destinations .places button .place-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.destinations .places button .place-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.destinations .places button .place-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.destinations .places button em {
+  font-style: normal;
+  font-size: 11px;
+  color: #8d98ab;
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+/* =========================================================================
+   HOMES SECTION (Өрөөний сонголт - KHOTOL STYLE)
+   ========================================================================= */
+
+.home-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.switch-block {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #161c2a;
+  border: 1px solid #263044;
+  border-radius: 12px;
+  padding: 4px;
+}
+
+.switch-block button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #94a3b8;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.switch-block button:hover {
+  color: #ffffff;
+}
+
+.switch-block button[aria-pressed="true"] {
+  background: #242e44;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.home-options select {
+  color: #e2e8f0;
+  background: #161c2a;
+  border: 1px solid #263044;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+.home-options .view-plan {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fcebc7;
+  background: #182030;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.home-options .view-plan:hover {
+  background: rgba(212, 175, 55, 0.15);
+  border-color: #d4af37;
+}
+
+/* Room filter tabs */
+.room-filter {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 28px 0 32px;
+}
+
+.room-filter button {
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+  border: 1px solid #283348;
+  background: #161c2b;
+  color: #94a3b8;
+  border-radius: 100px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.room-filter button span {
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 500;
+  text-transform: lowercase;
+}
+
+.room-filter button:hover {
+  border-color: #3f4e6d;
+  color: #ffffff;
+}
+
+.room-filter button[aria-pressed="true"] {
+  background: #ffffff;
+  color: #0c0e12;
+  border-color: #ffffff;
+  font-weight: 700;
+}
+
+.room-filter button[aria-pressed="true"] span {
+  color: #475569;
+  font-weight: 600;
+}
+
+/* Home cards grid */
+.home-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 24px;
+}
+
+.home-card {
+  background: #141926;
+  border: 1px solid #232b3c;
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+}
+
+.home-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 175, 55, 0.5);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4), 0 0 20px rgba(212, 175, 55, 0.1);
+}
+
+.card-preview {
+  background: #0d1017;
+  width: 100%;
+  height: 290px;
+  padding: 14px 12px 12px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  overflow: hidden;
+}
+
+.card-preview img {
+  max-width: 96%;
+  max-height: 96%;
+  object-fit: contain;
+  transform: scale(1.15);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.home-card:hover .card-preview img {
+  transform: scale(1.28);
+}
+
+.card-preview .room-badge {
+  color: #ffffff;
+  background: #1e2638;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 30px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  position: absolute;
+  top: 12px;
+  left: 12px;
+}
+
+.card-preview .zoom-icon {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.home-card:hover .card-preview .zoom-icon {
+  opacity: 1;
+  color: #ffffff;
+}
+
+.card-body {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.card-body h3 {
+  color: #c5a880;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.unit-area {
+  display: block;
+  font-size: 24px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 14px;
+  font-family: var(--font-heading);
+}
+
+.card-body p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: #8d98ab;
+}
+
+.card-body p b {
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+.card-body .view-3d-btn {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  background: #1d2538;
+  color: #fcebc7;
+  border: 1px solid #2d3a54;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.card-body .view-3d-btn:hover {
+  background: linear-gradient(135deg, #d4af37 0%, #b89658 100%);
+  color: #0c0e12;
+  border-color: #d4af37;
+  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.25);
+}
+
+/* Block tag styles */
+.block-tag {
+  letter-spacing: 0.02em;
+  border-radius: 999px;
+  align-items: center;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  display: inline-flex;
+}
+
+.block-tag.blue {
+  color: #93c5fd;
+  background: rgba(30, 58, 138, 0.6);
+  border: 1px solid rgba(59, 130, 246, 0.5);
+}
+
+.block-tag.white {
+  color: #0f172a;
+  background: #ffffff;
+  border: 1px solid #ffffff;
+}
+
+.block-tag.closed {
+  color: #f87171;
+  background: rgba(153, 27, 27, 0.3);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+}
+
+.block-tag.open {
+  color: #4ade80;
+  background: rgba(22, 101, 52, 0.3);
+  border: 1px solid rgba(74, 222, 128, 0.4);
+}
+
+/* =========================================================================
+   KHOTOL KHOTKHON EXACT 3D RESIDENCE MODAL & STAGE STYLES
+   ========================================================================= */
+
+dialog.residence[open] {
+  width: min(97vw, 1580px);
+  height: min(91dvh, 840px);
+  color: #edebe8;
+  background: #111520;
+  border: 1px solid #232b3c;
+  border-radius: 20px;
+  grid-template-rows: 100%;
+  grid-template-columns: clamp(230px, 19vw, 290px) minmax(0, 1fr) clamp(260px, 22vw, 320px);
+  align-items: stretch;
+  gap: 0;
+  margin: auto;
+  display: grid;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+  z-index: 100;
+}
+
+@media (max-width: 960px) {
+  dialog.residence[open] {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 55vh auto;
+    height: 94vh;
+    overflow-y: auto;
+  }
+}
+
+.residence::backdrop {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  background: rgba(5, 14, 32, 0.85);
+}
+
+.dismiss {
+  z-index: 30;
+  border-radius: 50%;
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(18, 24, 36, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dismiss:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+/* Left Column: Models */
+.models {
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px 18px;
+  display: flex;
+  overflow-y: auto;
+  color: #fff;
+  background: #0d121c;
+  border-right: 1px solid #1e2636;
+}
+
+.model-brand {
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  gap: 10px;
+  padding-bottom: 16px;
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+}
+
+.model-brand img {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.model-rooms {
+  background: #141b28;
+  border-radius: 10px;
+  padding: 4px;
+  display: flex;
+  gap: 4px;
+}
+
+.model-rooms button {
+  flex: 1;
+  padding: 8px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #94a3b8;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.model-rooms button[aria-pressed="true"] {
+  background: #242e42;
+  color: #fcebc7;
+}
+
+.model-list {
+  display: grid;
+  gap: 8px;
+}
+
+.model-list button {
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 10px 14px;
+  display: flex;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.model-list button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.model-list button[aria-pressed="true"] {
+  color: #fcebc7;
+  background: rgba(212, 175, 55, 0.12);
+  border-color: #d4af37;
+}
+
+.model-list button span {
+  font-size: 11px;
+  color: #8a96ab;
+  font-weight: 500;
+}
+
+.model-source {
+  flex-direction: column;
+  margin-top: auto;
+  font-size: 12px;
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #141b28;
+  border: 1px solid #222c3e;
+  cursor: pointer;
+  color: #cbd5e1;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.model-source:hover {
+  border-color: #d4af37;
+  color: #fff;
+}
+
+.model-source img {
+  object-fit: contain;
+  background: #fff;
+  border-radius: 8px;
+  width: 100%;
+  height: 125px;
+  transform: scale(1.08);
+  transition: transform 0.3s ease;
+}
+
+.model-source:hover img {
+  transform: scale(1.18);
+}
+
+.model-source span {
+  align-items: center;
+  gap: 6px;
+  display: flex;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.back-complex {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.back-complex:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+/* Center Column: Indoor Wrap */
+.indoor-wrap {
+  position: relative;
+  grid-template-rows: 100%;
+  grid-template-columns: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  background: #090c12;
+}
+
+.indoor-tools {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 58px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.indoor-tools button {
+  pointer-events: auto;
+  color: #fff;
+  background: rgba(14, 19, 30, 0.88);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.indoor-tools button:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.indoor-tools button[aria-pressed="true"] {
+  background: #e4c27e;
+  color: #0c0e12;
+  border-color: #d4af37;
+  font-weight: 700;
+}
+
+/* Stage Action Buttons */
+.stage-actions {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 15;
+}
+
+.stage-actions button {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(14, 19, 30, 0.88);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.stage-actions button:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+/* Drag Tip Banner */
+.drag-tip {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  background: rgba(14, 19, 30, 0.88);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.indoor-tools .drag-tip {
+  position: static;
+  transform: none;
+}
+
+/* Right Column: Room Panel */
+.room-panel {
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px 18px;
+  display: flex;
+  overflow-y: auto;
+  color: #edebe8;
+  background: #0d121c;
+  border-left: 1px solid #1e2636;
+}
+
+.unit-name {
+  color: #c5a880;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.room-panel h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.room-panel strong {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  color: #fcebc7;
+}
+
+.room-panel h4 {
+  color: #c5a880;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 8px 0 0;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.room-list {
+  display: grid;
+  gap: 6px;
+}
+
+.room-list button {
+  text-align: left;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.room-list button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.room-list button[aria-pressed="true"] {
+  background: rgba(212, 175, 55, 0.15);
+  border-color: #d4af37;
+  color: #fcebc7;
+}
+
+.room-number {
+  width: 24px;
+  height: 24px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #101420;
+  background: #e4c27e;
+  border-radius: 50%;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.model-cta {
+  background: #141b28;
+  border: 1px solid #222c3e;
+  border-radius: 12px;
+  flex-direction: column;
+  margin-top: auto;
+  padding: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.model-cta a {
+  width: 100%;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.model-cta a.cta-social {
+  background: linear-gradient(135deg, #d4af37 0%, #b89658 100%);
+  color: #0c0e12;
+  font-weight: 700;
+}
+
+.model-cta a.cta-social:hover {
+  filter: brightness(1.1);
+}
+
+/* Floor Sheet in Sidebar (When block is picked) */
+.floor-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sheet-header strong {
+  font-size: 15px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.levels {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 6px 0;
+}
+
+.levels button {
+  padding: 8px 4px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #cbd5e1;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.levels button:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.levels button[aria-pressed="true"] {
+  background: #e4c27e;
+  color: #101420;
+  border-color: #d4af37;
+  font-weight: 700;
+}
+
+.floor-sheet a.view-homes-btn {
+  color: #101420;
+  background: #e4c27e;
+  border-radius: 30px;
+  gap: 7px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+  transition: all 0.2s ease;
+}
+
+.floor-sheet a.view-homes-btn:hover {
+  filter: brightness(1.1);
+}
+
+.floor-sheet button.back-town-btn {
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 30px;
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.floor-sheet button.back-town-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+/* 3D Floating Room Pins & Numbers matching Khotol Khotkhon */
+.room-pin,
+.room-number {
+  width: 29px;
+  height: 29px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+
+.room-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: rgba(16, 40, 93, 0.92);
+  color: #ffffff;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  z-index: 25;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  user-select: none;
+  touch-action: none;
+}
+
+.room-pin:hover,
+.room-pin[aria-pressed="true"] {
+  background: #eccb88;
+  color: #0c0e12;
+  border-color: #ffffff;
+  outline: 3px solid rgba(243, 207, 135, 0.5);
+  transform: translate(-50%, -50%) scale(1.18);
+  box-shadow: 0 6px 18px rgba(236, 203, 136, 0.4);
+}
+
+.room-pin .pin-tooltip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(12, 16, 26, 0.95);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.room-pin:hover .pin-tooltip {
+  opacity: 1;
+}
+
+.room-number {
+  width: 24px;
+  height: 24px;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.room-list button[aria-pressed="true"] .room-number {
+  background: #eccb88;
+  color: #0c0e12;
+  border-color: #eccb88;
+  font-weight: 800;
+}
+
+
